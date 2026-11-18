@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Campusly maktabi — Toshkent",
-    "description": "Toshkentdagi 1–11-sinflar uchun sokin va maqsadli maktab: xalqaro standartlar, har bir o‘quvchiga e’tibor, kuchli ingliz va koreys tillari."
+    "title": "Campusly maktabi — Namangan",
+    "description": "Namangandagi 1–11-sinflar uchun sokin va maqsadli maktab: xalqaro standartlar, har bir o‘quvchiga e’tibor, kuchli ingliz va koreys tillari."
   },
   "nav": {
     "portal": "Campusly portali",
@@ -21,7 +21,7 @@
     "faq": "Savollar"
   },
   "hero": {
-    "pill": "Toshkent · 1–11-sinflar",
+    "pill": "Namangan · 1–11-sinflar",
     "title": "Har bir o‘quvchi tanilgan sokin va maqsadli maktab.",
     "subtitle": "Xalqaro standartlar, shaxsiy e’tibor hamda kuchli ingliz va koreys tillari.",
     "pause": "Slayd-shouni to‘xtatish",
@@ -180,7 +180,7 @@
     "q3": "Maktab formasi majburiymi?",
     "a3": "Ha. O‘quvchilar qulaylik va kundalik mashg‘ulotlar uchun tikilgan klassik to‘q ko‘k maktab formasini kiyadi.",
     "q4": "Maktab transporti bormi?",
-    "a4": "Ha. Xavfsiz, nazoratli mikroavtobus yo‘nalishlari Toshkentning barcha asosiy tumanlarini qamrab oladi.",
+    "a4": "Ha. Xavfsiz, nazoratli mikroavtobus yo‘nalishlari Namanganning barcha asosiy tumanlarini qamrab oladi.",
     "q5": "Aka-ukalar uchun chegirma bormi?",
     "a5": "Bir vaqtda o‘qiyotgan ikkinchi farzand uchun 10%, uchinchi va undan keyingi farzandlar uchun 15% chegirma beriladi.",
     "q6": "Farzandimning baholari va davomatini qanday kuzataman?",
@@ -193,7 +193,7 @@
     "teacherSignIn": "O‘qituvchi uchun kirish",
     "rights": "© {{year}} {{school}}. Barcha huquqlar himoyalangan.",
     "fictional": "Campusly — portfolio loyihasi; maktab va undagi odamlar to‘qima.",
-    "city": "Toshkent, O‘zbekiston",
+    "city": "Namangan, O‘zbekiston",
     "telegram": "Telegram",
     "instagram": "Instagram",
     "youtube": "YouTube"
@@ -209,7 +209,7 @@
     "parking": "Avtomobillar uchun alohida kirish-chiqish yo‘lagi",
     "meals": "Kuniga to‘rt mahal yangi va muvozanatli ovqat",
     "medical": "Hamshirali tibbiyot xonasi va maktab psixologi",
-    "metro": "Qulay joylashuv: Chilonzor metrosidan 5 daqiqa",
+    "metro": "Qulay joylashuv: shahar markazi, Bobur bog‘idan 5 daqiqa",
     "campus": "1,5 gektardan ortiq hududdagi keng va shinam maktab",
     "photoAlt": "Maktab formasidagi Campusly o‘quvchisi"
   },

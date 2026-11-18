@@ -76,8 +76,8 @@ export function WebsiteCard({ settings }: { settings: Settings }) {
       }}
     >
       <Stack spacing={2}>
-        {field('address', { placeholder: '12 Academic Street, Chilanzar, Tashkent' })}
-        {field('metro', { placeholder: 'Nearest metro: Chilanzar, 5 min walk' })}
+        {field('address', { placeholder: '12 Academic Street, Namangan' })}
+        {field('metro', { placeholder: 'City centre: 5 min walk from Babur Park' })}
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <Box sx={{ flex: 2 }}>{field('email', { type: 'email', error: bad.email, placeholder: 'admissions@school.uz' })}</Box>
           <Box sx={{ flex: 1 }}>{field('founded', { type: 'number', error: bad.founded, placeholder: '2014' })}</Box>

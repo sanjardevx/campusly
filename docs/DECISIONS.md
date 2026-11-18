@@ -7,7 +7,7 @@ When a decision changes, update it here **and** add a line to the [Decision log]
 
 ## 1. Product
 
-- **Campusly** is a K-12 **learning platform (LMS)** for one private school in Tashkent. It is **not** a school-management system.
+- **Campusly** is a K-12 **learning platform (LMS)** for one private school in Namangan. It is **not** a school-management system.
 - Roles: `ADMIN`, `TEACHER`, `STUDENT`, `PARENT`.
 - One deployment per school (no multi-tenancy, no `schoolId` columns). School name, logo and colors come from env / admin settings.
 - Branding: portal = "Campusly"; public site = "Campusly School". ("Campusly Academy" was rejected.)

@@ -278,7 +278,7 @@ model SchoolSetting {
 
   /// Public website (footer and the numbers strip); the phone and hours above are reused
   siteAddress  String?
-  /// e.g. "Nearest metro: Chilanzar, 5 min walk"
+  /// e.g. "City centre: 5 min walk from Babur Park"
   siteMetro    String?
   siteEmail    String?
   /// Only https:// links
@@ -1442,7 +1442,7 @@ model SiteHonorStudent {
   score         String?
   /// "Mathematics", "Boxing"
   subject       Json
-  /// "Tashkent City Math Olympiad"
+  /// "Namangan City Math Olympiad"
   competition   Json
   /// Where it took place: "Almaty, Kazakhstan" (optional)
   location      Json?

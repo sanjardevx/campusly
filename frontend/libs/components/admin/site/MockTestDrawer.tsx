@@ -276,7 +276,7 @@ export function MockTestDrawer({ test, copyOf, onClose, onSaved }: { test: Admin
             value={ownPhone ? contactPhone : schoolPhone}
             onChange={(e) => setContactPhone(e.target.value)}
             disabled={!ownPhone}
-            placeholder="+998 71 200 34 44"
+            placeholder="+998 69 200 34 44"
             aria-label={t('site.mock.phone')}
             slotProps={{ htmlInput: { maxLength: 20 }, input: { startAdornment: <InputAdornment position="start"><CallOutlinedIcon fontSize="small" /></InputAdornment> } }}
           />

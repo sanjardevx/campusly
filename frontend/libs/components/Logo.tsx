@@ -3,7 +3,7 @@ import { Lora } from 'next/font/google';
 
 /**
  * The Campusly logo: a school arch in double lines with an open book in the doorway, and the name
- * in spaced serif capitals (after the crest-and-serif logos of Tashkent's private schools).
+ * in spaced serif capitals (after the crest-and-serif logos of Uzbekistan's private schools).
  * "brand" sits on light backgrounds, "light" on spruce panels and photos. The favicon
  * (public/favicon.svg) is the same arch, filled, on a spruce tile.
  */
@@ -43,10 +43,10 @@ export function LogoMark({ tone = 'brand' }: { tone?: Tone }) {
 }
 
 /**
- * The mark with the name and a small line under it ("School · Tashkent" by default, the portal's
+ * The mark with the name and a small line under it ("School · Namangan" by default, the portal's
  * name inside the portals). `size` is the name's font size in px; everything else scales with it.
  */
-export function Logo({ tone = 'brand', size = 18, subtitle = 'School · Tashkent' }: { tone?: Tone; size?: Size; subtitle?: string }) {
+export function Logo({ tone = 'brand', size = 18, subtitle = 'School · Namangan' }: { tone?: Tone; size?: Size; subtitle?: string }) {
   const { main, text } = TONES[tone];
   return (
     <Box

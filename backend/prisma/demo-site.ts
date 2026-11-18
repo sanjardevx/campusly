@@ -27,8 +27,8 @@ export interface SiteSeedHelpers {
 export const SITE_SETTINGS = {
   contactPhone: '+998 93 890 03 26, +82 10 4393 0340',
   officeHours: 'Mon–Fri · 08:30–17:30',
-  siteAddress: '12 Academic Street, Chilanzar, Tashkent',
-  siteMetro: 'Nearest metro: Chilanzar, 5 min walk',
+  siteAddress: '12 Academic Street, Namangan',
+  siteMetro: 'City centre: 5 min walk from Babur Park',
   siteEmail: 'campusly.aws@gmail.com',
   foundedYear: 2014,
 };
@@ -431,10 +431,10 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
       '영어 교사',
     ),
     t(
-      'CELTA, 9 years in Tashkent',
-      'CELTA, Toshkentda 9 yil',
-      'CELTA, 9 лет в Ташкенте',
-      'CELTA 자격, 타슈켄트 9년 경력',
+      'CELTA, 9 years in Namangan',
+      'CELTA, Namanganda 9 yil',
+      'CELTA, 9 лет в Намангане',
+      'CELTA 자격, 나망간 9년 경력',
     ),
   );
   const park = await person(
@@ -593,10 +593,10 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
       '학교 대항 수학 올림피아드',
     ),
     summary: t(
-      'Teams from twelve Tashkent schools compete in algebra, geometry and logic.',
-      'Toshkentning o‘n ikki maktabidan jamoalar algebra, geometriya va mantiq bo‘yicha bellashadi.',
-      'Команды двенадцати школ Ташкента соревнуются в алгебре, геометрии и логике.',
-      '타슈켄트 12개 학교 팀이 대수, 기하, 논리 문제로 겨룹니다.',
+      'Teams from twelve Namangan schools compete in algebra, geometry and logic.',
+      'Namanganning o‘n ikki maktabidan jamoalar algebra, geometriya va mantiq bo‘yicha bellashadi.',
+      'Команды двенадцати школ Намангана соревнуются в алгебре, геометрии и логике.',
+      '나망간 12개 학교 팀이 대수, 기하, 논리 문제로 겨룹니다.',
     ),
     eventDate: '2026-11-20',
     time: ['09:00', '14:00'],
@@ -734,7 +734,7 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
         takenSeats: data.seats[0],
         totalSeats: data.seats[1],
         contactPersonId: data.contactPersonId,
-        contactPhone: data.contactPhone ?? '+998 71 200 34 44',
+        contactPhone: data.contactPhone ?? '+998 69 200 34 44',
       },
     });
   const ieltsTitle = t(
@@ -793,7 +793,7 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
     price: 100_000,
     seats: [25, 40],
     contactPersonId: park,
-    contactPhone: '+998 71 200 34 45',
+    contactPhone: '+998 69 200 34 45',
   });
   await mock({
     exam: 'SAT',
@@ -1119,10 +1119,10 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
       'IELTS Academic 8.0점',
     ),
     t(
-      'Tashkent, Uzbekistan',
-      'Toshkent, O‘zbekiston',
-      'Ташкент, Узбекистан',
-      '우즈베키스탄 타슈켄트',
+      'Namangan, Uzbekistan',
+      'Namangan, O‘zbekiston',
+      'Наманган, Узбекистан',
+      '우즈베키스탄 나망간',
     ),
     '2026-09-10',
     'honor-ielts',
@@ -1134,16 +1134,16 @@ export async function seedSite(prisma: PrismaClient, h: SiteSeedHelpers) {
     { place: 1 },
     maths,
     t(
-      'Tashkent City Math Olympiad',
-      'Toshkent shahar matematika olimpiadasi',
-      'Городская олимпиада по математике, Ташкент',
-      '타슈켄트시 수학 올림피아드',
+      'Namangan City Math Olympiad',
+      'Namangan shahar matematika olimpiadasi',
+      'Городская олимпиада по математике, Наманган',
+      '나망간시 수학 올림피아드',
     ),
     t(
-      'Tashkent, Uzbekistan',
-      'Toshkent, O‘zbekiston',
-      'Ташкент, Узбекистан',
-      '우즈베키스탄 타슈켄트',
+      'Namangan, Uzbekistan',
+      'Namangan, O‘zbekiston',
+      'Наманган, Узбекистан',
+      '우즈베키스탄 나망간',
     ),
     '2026-09-04',
     null,

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Campusly School — Tashkent",
-    "description": "A calm, focused school in Tashkent for grades 1–11: international standards, personal attention, strong English and Korean."
+    "title": "Campusly School — Namangan",
+    "description": "A calm, focused school in Namangan for grades 1–11: international standards, personal attention, strong English and Korean."
   },
   "nav": {
     "portal": "Campusly Portal",
@@ -21,7 +21,7 @@
     "faq": "FAQ"
   },
   "hero": {
-    "pill": "Tashkent · Grades 1–11",
+    "pill": "Namangan · Grades 1–11",
     "title": "A calm, focused school where every student is known.",
     "subtitle": "International standards, personal attention, and strong English and Korean.",
     "pause": "Pause slideshow",
@@ -180,7 +180,7 @@
     "q3": "Is a school uniform required?",
     "a3": "Yes. Students wear our classic navy school uniform, designed for comfort and everyday campus activities.",
     "q4": "Is there school transport?",
-    "a4": "Yes. Safe, supervised minibus routes cover all major districts of Tashkent.",
+    "a4": "Yes. Safe, supervised minibus routes cover all major districts of Namangan.",
     "q5": "Are there sibling discounts?",
     "a5": "We give a 10% discount for the second child and 15% for the third and every next child enrolled at the same time.",
     "q6": "How can I follow my child's grades and attendance?",
@@ -193,7 +193,7 @@
     "teacherSignIn": "Teacher sign in",
     "rights": "© {{year}} {{school}}. All rights reserved.",
     "fictional": "Campusly is a portfolio project; the school and its people are fictional.",
-    "city": "Tashkent, Uzbekistan",
+    "city": "Namangan, Uzbekistan",
     "telegram": "Telegram",
     "instagram": "Instagram",
     "youtube": "YouTube"
@@ -209,7 +209,7 @@
     "parking": "A separate lane for dropping off and picking up by car",
     "meals": "Fresh, balanced meals four times a day",
     "medical": "A medical room with a nurse and a school psychologist",
-    "metro": "Easy to reach: 5 minutes from Chilanzar metro",
+    "metro": "Easy to reach: in the city centre, 5 minutes from Babur Park",
     "campus": "A spacious campus on more than 1.5 hectares",
     "photoAlt": "A Campusly student in the school uniform"
   },
