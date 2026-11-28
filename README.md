@@ -6,7 +6,7 @@
 
 **A learning platform for a private K-12 school** — one portal for students, teachers and parents, a public school website the school edits itself, and an AI study tutor that helps students with hints from their own course material.
 
-> 🇰🇷 **한국어 요약** — 사립 K-12 학교를 위한 학습 관리 플랫폼(LMS)입니다. 학생·교사·학부모 포털, 학교가 직접 편집하는 공개 웹사이트, 그리고 수업 자료를 근거로 힌트를 주는 AI 튜터(RAG)를 제공합니다. NestJS · GraphQL · PostgreSQL(pgvector) · Next.js로 개발했고, 440개의 자동 테스트를 통과하면 AWS와 Vercel에 자동 배포됩니다.
+> 🇰🇷 **한국어 요약** — 사립 K-12 학교를 위한 학습 관리 플랫폼(LMS)입니다. 학생·교사·학부모 포털, 학교가 직접 편집하는 공개 웹사이트, 그리고 수업 자료를 근거로 힌트를 주는 AI 튜터(RAG)를 제공합니다. NestJS · GraphQL · PostgreSQL(pgvector) · Next.js로 개발했고, 441개의 자동 테스트를 통과하면 AWS와 Vercel에 자동 배포됩니다.
 
 ![Campusly School website](docs/images/site-home.webp)
 
@@ -72,7 +72,7 @@ flowchart LR
 | Backend | NestJS 11, GraphQL (Apollo Server, code-first), Prisma 7, PostgreSQL 17 + pgvector, Redis 7, NestJS Schedule (cron) |
 | AI | Claude Haiku 5.5 (Anthropic API), Amazon Titan Text Embeddings V2 (Bedrock), retrieval with pgvector |
 | Cloud & DevOps | AWS (EC2, RDS, S3, CloudFront, Bedrock), Docker Compose, Caddy, Vercel, GitHub Actions |
-| Testing | Jest — 75 unit tests and 365 end-to-end tests, including access-isolation tests for every API operation; a Playwright smoke test of the live demo |
+| Testing | Jest — 75 unit tests and 366 end-to-end tests, including access-isolation tests for every API operation; a Playwright smoke test of the live demo |
 
 ## Engineering highlights
 

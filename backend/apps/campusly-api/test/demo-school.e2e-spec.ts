@@ -373,4 +373,58 @@ describe('Full school seed, partial demo reset and demo rules (e2e)', () => {
       await prisma.submission.count({ where: waiting }),
     ).toBeGreaterThanOrEqual(3);
   }, 60_000);
+
+  it('quarter 3 runs in January: new weeks, quizzes and attendance, quarter 2 grades are out', async () => {
+    // Wednesday of quarter 3's second week (school week 17)
+    await resetDemoClasses(client, { now: new Date('2027-01-20T06:00:00Z') });
+    const week = (order: number) =>
+      prisma.module.findFirstOrThrow({
+        where: { course: { title: 'Algebra · 9A' }, order },
+      });
+    expect((await week(17)).title).toBe(
+      'Week 17: Simplifying Fractions with Variables',
+    );
+    expect((await week(18)).publishedAt).not.toBeNull(); // next week is ready
+    expect((await week(20)).publishedAt).toBeNull(); // later weeks are drafts
+    expect(
+      await prisma.module.count({
+        where: { course: { title: 'Algebra · 9A' } },
+      }),
+    ).toBe(25);
+    expect(
+      await prisma.assignment.count({
+        where: {
+          course: { title: 'Algebra · 9A' },
+          title: {
+            in: [
+              'Quiz 8: Simplifying Fractions with Variables',
+              'Quarter 3 Exam',
+            ],
+          },
+        },
+      }),
+    ).toBe(2);
+    // Quarter 2 is graded and its quarter grades are published
+    const q2 = await prisma.period.findFirstOrThrow({
+      where: { kind: 'QUARTER', order: 2 },
+    });
+    expect(
+      await prisma.periodGrade.count({
+        where: {
+          periodId: q2.id,
+          course: { title: 'Algebra · 9A' },
+        },
+      }),
+    ).toBe(15);
+    // Attendance goes on in quarter 3, but not on a public day off (Constitution Day)
+    const lessonsOn = (from: string, to: string) =>
+      prisma.classSession.count({
+        where: {
+          course: { group: { name: '9A' } },
+          date: { gte: new Date(from), lte: new Date(to) },
+        },
+      });
+    expect(await lessonsOn('2027-01-11', '2027-01-19')).toBeGreaterThan(0);
+    expect(await lessonsOn('2026-12-08', '2026-12-08')).toBe(0);
+  }, 60_000);
 });

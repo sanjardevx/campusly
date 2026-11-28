@@ -18,6 +18,7 @@ import {
   SUBJECTS_BY_BAND,
   TOPICS,
   TOPICS_Q2,
+  TOPICS_Q3,
   bandOf,
 } from './seed/curriculum';
 import {
@@ -41,7 +42,8 @@ import {
 
 // ───────────────────────── the school calendar ─────────────────────────
 // Real dates (DECISIONS §12): the demo follows the real school year. Every run writes the story up
-// to its "today": quarter 1 is over and graded, quarter 2 runs, later weeks are still drafts.
+// to its "today": finished quarters are over and graded, the current one runs, later weeks are
+// still drafts.
 
 /** Uzbek school year: 4 quarters with holidays in between */
 const QUARTERS = [
@@ -56,11 +58,12 @@ const mondays = (from: string, count: number) =>
 
 /**
  * The school weeks that have topics (Mondays), numbered across the year like the API's school
- * week: quarter 1 is weeks 1–8, quarter 2 weeks 9–15.
+ * week: quarter 1 is weeks 1–8, quarter 2 weeks 9–15, quarter 3 weeks 16–25.
  */
 const WEEKS = [
   ...mondays('2026-09-07', 8).map((start) => ({ start, quarter: 1 })),
   ...mondays('2026-11-09', 7).map((start) => ({ start, quarter: 2 })),
+  ...mondays('2027-01-11', 10).map((start) => ({ start, quarter: 3 })),
 ];
 
 /** The weeks this run writes: those of every quarter that has started or starts within a week */
@@ -348,7 +351,7 @@ interface SeededCourse {
   lessonsByWeek: string[][];
   /** module (week) ids, index 0 = week 1 */
   moduleIds: string[];
-  /** topic of every school week (quarters 1 and 2), index 0 = week 1 */
+  /** topic of every school week (quarters 1–3), index 0 = week 1 */
   topics: string[];
 }
 
@@ -421,7 +424,11 @@ async function seedCourses(
         });
       }
 
-      const topics = [...TOPICS[band][subject], ...TOPICS_Q2[band][subject]];
+      const topics = [
+        ...TOPICS[band][subject],
+        ...TOPICS_Q2[band][subject],
+        ...TOPICS_Q3[band][subject],
+      ];
       const lessonsByWeek: string[][] = [];
       const moduleIds: string[] = [];
       for (const [w, { start: startsAt }] of seededWeeks().entries()) {
@@ -522,8 +529,9 @@ async function seedCourses(
 
 // ─────────────────────── 4. assignments and grades ───────────────────────
 
-// Quiz n is written at the end of these school weeks (quarter 1: 1–4, quarter 2: 5–7)
-const QUIZ_WEEKS = [2, 4, 5, 7, 10, 12, 14];
+// Quiz n is written at the end of these school weeks (quarter 1: 1–4, quarter 2: 5–7,
+// quarter 3: 8–11)
+const QUIZ_WEEKS = [2, 4, 5, 7, 10, 12, 14, 17, 19, 21, 23];
 
 /**
  * Grades older than a week are published, the newer ones are graded but still hidden. When a
@@ -901,18 +909,24 @@ async function seedQuarterGrades(
 /** Aziz's two excused absences from the parent dashboard design */
 const AZIZ_EXCUSED = ['2026-09-18', '2026-10-02'];
 
+/** Public days off that fall on school days (Teachers' Day, Constitution Day, Women's Day): no lessons */
+const PUBLIC_HOLIDAYS = ['2026-10-01', '2026-12-08', '2027-03-08'];
+
 /** One session per lesson day of every school week up to yesterday; ~93 % present overall */
 async function seedAttendance(courses: SeededCourse[], users: SeedUsers) {
   const aziz = users.students['26100042'].id;
   const sessions: Prisma.ClassSessionCreateManyInput[] = [];
   const records: Prisma.AttendanceRecordCreateManyInput[] = [];
 
-  // Monday–Friday of each school week (the holidays between quarters have no lessons)
+  // Monday–Friday of each school week (the holidays between quarters and the public days off
+  // have no lessons)
   const schoolDays: { date: string; week: number }[] = [];
   for (const [w, { start }] of seededWeeks().entries()) {
     for (let i = 0; i < 5; i++) {
       const date = addDays(start, i);
-      if (date < today()) schoolDays.push({ date, week: w + 1 });
+      if (date < today() && !PUBLIC_HOLIDAYS.includes(date)) {
+        schoolDays.push({ date, week: w + 1 });
+      }
     }
   }
 
@@ -983,7 +997,7 @@ async function seedAnnouncements(
   // undefined: the course is not part of this run (the partial reset rewrites 9A / 11A only)
   const course = (title: string) =>
     courses.find((c) => `${c.subject} · ${c.group}` === title)?.id;
-  const [q1, q2] = QUARTERS;
+  const [q1, q2, q3] = QUARTERS;
   const story: {
     courseId: string | null | undefined;
     authorId: string;
@@ -1023,9 +1037,36 @@ async function seedAnnouncements(
             authorId: users.adminId,
             title: `Quarter 2 exams in the week of ${longDate(addDays(q2.end, -6))}`,
             body: `Each subject writes its quarter exam in the last week. The winter break starts on ${longDate(addDays(q2.end, 1))}.`,
-            isPinned: true,
+            isPinned: today() <= q2.end,
             eventDate: q2.exam,
             at: q2.start,
+          },
+        ]
+      : []),
+    // Once quarter 2 is over: its grades, then the plan of quarter 3
+    ...(quarterPublished(2)
+      ? [
+          {
+            courseId: null,
+            authorId: users.adminId,
+            title: 'Quarter 2 grades are published',
+            body: `Every student and parent can see them on the Grades page. Quarter 3 runs from ${longDate(q3.start)} to ${longDate(q3.end)}.`,
+            isPinned: false,
+            eventDate: null,
+            at: addDays(q2.end, 4),
+          },
+        ]
+      : []),
+    ...(today() >= q3.start
+      ? [
+          {
+            courseId: null,
+            authorId: users.adminId,
+            title: `Quarter 3 exams in the week of ${longDate(addDays(q3.exam, -3))}`,
+            body: `Each subject writes its quarter exam in the last week. The spring break starts on ${longDate(addDays(q3.end, 1))}.`,
+            isPinned: today() <= q3.end,
+            eventDate: q3.exam,
+            at: q3.start,
           },
         ]
       : []),
@@ -1187,6 +1228,17 @@ async function seedAnnouncements(
               title: 'Quarter 1 grades were published',
               link: '/student/grades',
               createdAt: tashkent(addDays(q1.end, 4), '17:00'),
+            },
+          ]
+        : []),
+      ...(quarterPublished(2)
+        ? [
+            {
+              userId: aziz,
+              type: 'GRADE_PUBLISHED' as const,
+              title: 'Quarter 2 grades were published',
+              link: '/student/grades',
+              createdAt: tashkent(addDays(q2.end, 4), '17:00'),
             },
           ]
         : []),
