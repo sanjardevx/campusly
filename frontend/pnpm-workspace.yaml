@@ -1,3 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Patched versions of packages that come in through other packages (pnpm audit), inside the
+# same major version so nothing that depends on them breaks
+overrides:
+  'ws@8': ^8.23.1

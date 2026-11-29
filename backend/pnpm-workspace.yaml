@@ -6,3 +6,10 @@ allowBuilds:
   msgpackr-extract: true
   prisma: true
   unrs-resolver: true
+
+# Patched versions of packages that come in through other packages (pnpm audit), inside the
+# same major version so nothing that depends on them breaks
+overrides:
+  '@graphql-tools/utils@12': ^12.1.0
+  'ws@8': ^8.23.1
+  'effect@3': ^3.22.6
